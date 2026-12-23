@@ -453,6 +453,21 @@ pruning) and test both the store and the effect.
 
 ## Recent changes (newest first)
 
+### 2026-12-23 — workflow verified on main and actions moved to Node 24
+- Run #59 showed failure on commit `43cbd29` because it was a re-run of the old
+  scheduled run. GitHub re-runs use the original commit, so it ran the code before the
+  phishing-list fix and failed with the same 404. A fresh `workflow_dispatch` run on
+  `main` at `83ab3ed` passed all steps and pushed data commit `5ac0741`.
+- Upgraded `actions/checkout` and `actions/setup-node` from `v4` to `v7` in
+  `.github/workflows/update-data.yml`, which removes the Node.js 20 deprecation warning
+  because the v7 actions run on Node.js 24.
+- Triggered another run on `main` at `5ca9fcf`: run `51317917316` passed every step in
+  15 s with no annotations. The workflow pushed data commit `a54b222`.
+- Verified locally: `npm test` gave 429/430 with the known timing flake in
+  `shows the blocked counter through the background API`; `node --test tests/e2e.test.mjs`
+  passed 27/27 alone. `npm run agents:check` is current. No data, version, permission,
+  retention or test-count change.
+
 ### 2026-12-23 — daily data workflow fixed after the phishing list source moved
 - The scheduled `Update WebGuard data` runs on 2026-12-22 and 2026-12-23 failed at
   `npm run build:threat` with HTTP 404. `mitchellkrogza/Phishing.Database` moved to
