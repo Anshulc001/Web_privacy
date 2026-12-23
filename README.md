@@ -106,7 +106,7 @@ Ad and tracker blocking rules derived from **EasyList** and **EasyPrivacy**, © 
 (https://easylist.to/), licensed under CC BY-SA 3.0 / GPL v3.
 
 Phishing domain data from **Phishing.Database**
-(https://github.com/mitchellkrogza/Phishing.Database), © 2018-2025 Mitchell Krog, Nissar Chababy, and
+(https://github.com/Phishing-Database/Phishing.Database), © 2018-2025 Mitchell Krog, Nissar Chababy, and
 contributors, licensed under MIT.
 
 Breach data source: **Have I Been Pwned** by Troy Hunt (https://haveibeenpwned.com), licensed under

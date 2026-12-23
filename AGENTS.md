@@ -49,7 +49,7 @@ them. Do not edit inside the markers by hand.
 - Static DNR ruleset: 29,210 rules (27,331 host + 669 option-qualified + 1,210 path), data built 2026-12-21
 - Cosmetic data: 7,958 domains, 22,994 selectors, built 2026-12-21
 - Breach data built: 2026-12-21
-- Phishing list built: 2026-12-21
+- Phishing list built: 2026-12-23
 - Default visit-record retention: 168 hours (7 days)
 - Manifest permissions: storage, alarms, webNavigation, scripting, activeTab, cookies, declarativeNetRequest, webRequest, contentSettings
 - Test files: 37
@@ -452,6 +452,26 @@ pruning) and test both the store and the effect.
   recount a retry storm for the popup (stored counts stay deduped).
 
 ## Recent changes (newest first)
+
+### 2026-12-23 — daily data workflow fixed after the phishing list source moved
+- The scheduled `Update WebGuard data` runs on 2026-12-22 and 2026-12-23 failed at
+  `npm run build:threat` with HTTP 404. `mitchellkrogza/Phishing.Database` moved to
+  `Phishing-Database/Phishing.Database`, and `phishing-domains-ACTIVE.txt` is no longer
+  a single file in the repository root. It is now a folder with chunk files and a
+  manifest; the upstream README's `phish.co.za` download link returned 403 on GET.
+- `tools/build-threat-list.mjs` now fetches the manifest, validates each chunk name,
+  downloads each listed chunk once, and enforces the 40 MB total limit before the
+  existing host normalization. Rebuilt `data/threat-list.json` with 60,000 hosts from
+  393,421 source lines. Updated the moved repository URL in `lib/threat-checker.mjs`
+  attribution and `README.md`.
+- Fixed the date-dependent `overview uses the newest sync time and marks stale files
+  outdated` test, which became stale after 2026-11-10; it now uses dates relative to
+  the current time without weakening its assertions.
+- Verified: `npm run build:threat`, `node --check` on the two edited scripts, the
+  focused dashboard test and `npm test` **430/430 pass** (55 suites). The e2e test
+  failed once under parallel load and passed 27/27 when run alone.
+- Data date changed, so `npm run agents:state` refreshed the state block. No version,
+  permission, retention or test-file-count change.
 
 ### 2026-11-15 — suspicious risk scoring now respects the live HTTP page instead of a fake HTTPS stand-in
 - Fixed the false zero score on real HTTP sites such as `http://testfire.net/`.

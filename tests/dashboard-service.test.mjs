@@ -93,12 +93,15 @@ test("overview tolerates corrupt stored counts and only surfaces chartable days"
 });
 
 test("overview uses the newest sync time and marks stale files outdated", async () => {
+  const now = Date.now();
+  const freshAt = new Date(now - 2 * 86_400_000).toISOString();
+  const staleAt = new Date(now - 60 * 86_400_000).toISOString();
   const storageArea = createStorage({
     [LAST_SYNC_KEY]: {
-      blocking: { at: "2026-11-10T00:00:00Z", ok: true },
-      breach: { at: "2026-09-01T00:00:00Z", ok: false }
+      blocking: { at: freshAt, ok: true },
+      breach: { at: staleAt, ok: false }
     },
-    [BREACH_DATA_KEY]: { buildDate: "2026-11-10T00:00:00Z" }
+    [BREACH_DATA_KEY]: { buildDate: freshAt }
   });
   const service = createService({ storageArea });
   const byKey = Object.fromEntries((await service.overview()).data.map((entry) => [entry.key, entry]));
