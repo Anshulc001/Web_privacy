@@ -463,10 +463,11 @@ pruning) and test both the store and the effect.
   because the v7 actions run on Node.js 24.
 - Triggered another run on `main` at `5ca9fcf`: run `51317917316` passed every step in
   15 s with no annotations. The workflow pushed data commit `a54b222`.
-- Verified locally: `npm test` gave 429/430 with the known timing flake in
+- Verified locally: one `npm test` run gave 429/430 with the known timing flake in
   `shows the blocked counter through the background API`; `node --test tests/e2e.test.mjs`
-  passed 27/27 alone. `npm run agents:check` is current. No data, version, permission,
-  retention or test-count change.
+  passed 27/27 alone, and a second full `npm test` passed **430/430** (55 suites).
+  `npm run agents:check` is current. No data, version, permission, retention or
+  test-count change.
 
 ### 2026-12-23 — daily data workflow fixed after the phishing list source moved
 - The scheduled `Update WebGuard data` runs on 2026-12-22 and 2026-12-23 failed at
